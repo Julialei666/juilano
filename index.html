@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>天马行空 · 套娃作品集</title>
+  <meta name="description" content="一个把八音盒网页真正嵌进笔记本电脑的套娃式作品集。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3c4d5'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%232f3b60'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="story">
+    <div class="pin-stage" id="stage">
+
+      <!-- All geometry is registered to the 1670 ? 942 room photograph. -->
+      <div class="camera-world" id="cameraWorld">
+        <img class="desk-plate" src="assets/desk-clean.png" alt="">
+      <div class="browser" id="browser" aria-label="天马行空作品集网页">
+        <div class="browser-chrome" id="browserChrome">
+          <div class="chrome-top">
+            <div class="chrome-tabs" role="tablist" aria-label="作品类别">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="world">
+                <span class="tab-icon tab-icon--horse" aria-hidden="true"></span>
+                八音盒世界
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="aigc">
+                <span class="tab-icon tab-icon--palette" aria-hidden="true"></span>
+                AIGC
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="code">
+                <span class="tab-icon tab-icon--flower" aria-hidden="true"></span>
+                Web coding
+              </button>
+            </div>
+
+            <div class="window-controls" aria-hidden="true">
+              <span class="window-control window-control--min"></span>
+              <span class="window-control window-control--max"></span>
+              <button class="window-control window-control--close" id="closeTab" type="button" aria-label="关闭当前标签">×</button>
+            </div>
+          </div>
+
+          <div class="chrome-address-row">
+            <div class="chrome-nav" aria-hidden="true"><span>←</span><span>→</span><span>↻</span></div>
+            <div class="chrome-address"><span class="address-lock">◎</span> musicbox.local</div>
+            <div class="chrome-actions" aria-hidden="true"><span>☆</span><span>⋮</span></div>
+          </div>
+        </div>
+
+        <div class="browser-pages" id="browserPages">
+          <!-- 八音盒世界 -->
+          <section class="panel world-panel is-active" data-panel="world" role="tabpanel" aria-label="八音盒世界">
+            <img class="world-image" src="assets/musicbox-scene.png" alt="粉色云端游乐场八音盒">
+            <div class="world-wash" aria-hidden="true"></div>
+
+            
+
+            <!-- 与当前页面一致的作品入口 -->
+            <button class="ride ride--ferris" type="button" data-work="book" aria-label="查看书籍装帧作品">
+              <span class="ride-label"><small>01 / FERRIS</small>书籍装帧</span>
+            </button>
+            <button class="ride ride--carousel" type="button" data-work="app" aria-label="查看 ADHD App 设计">
+              <span class="ride-label"><small>02 / CAROUSEL</small>ADHD App</span>
+            </button>
+            <button class="ride ride--teacup" type="button" data-work="museum" aria-label="查看攀枝花博物馆文创">
+              <span class="ride-label"><small>03 / TEA CUP</small>博物馆文创</span>
+            </button>
+
+            <div class="world-note" aria-hidden="true">HOVER TO EXPLORE · 点击游乐设施查看作品</div>
+          </section>
+
+          <!-- AIGC 影像 -->
+          <section class="panel feature-panel feature-panel--aigc" data-panel="aigc" role="tabpanel" aria-label="AIGC 影像" hidden>
+            <div class="feature-aurora" aria-hidden="true"></div>
+            <div class="feature-content">
+              <p class="feature-kicker">AIGC FILM / 001</p>
+              <h2>Echoes<br><em>in Bloom</em></h2>
+              <p class="feature-copy">一段由生成影像编织的循环梦境。播放器与项目说明预留位。</p>
+              <button class="feature-button" type="button" data-work="aigc">查看作品 <span>↗</span></button>
+            </div>
+            <div class="feature-orbit" aria-hidden="true">
+              <span class="orbit orbit--a"></span>
+              <span class="orbit orbit--b"></span>
+              <span class="orbit orbit--c"></span>
+              <span class="orbit-core"></span>
+            </div>
+          </section>
+
+          <!-- Web coding -->
+          <section class="panel feature-panel feature-panel--code" data-panel="code" role="tabpanel" aria-label="Web coding" hidden>
+            <div class="code-window">
+              <div class="code-window__bar"><i></i><i></i><i></i><span>musicbox.js</span></div>
+              <pre><code><span class="c-key">const</span> <span class="c-var">world</span> = <span class="c-fn">createWorld</span>({
+  <span class="c-prop">layers</span>: [<span class="c-str">"musicbox"</span>, <span class="c-str">"browser"</span>, <span class="c-str">"room"</span>],
+  <span class="c-prop">scale</span>: <span class="c-str">"uniform"</span>,
+  <span class="c-prop">story</span>: <span class="c-bool">true</span>,
+});
+
+<span class="c-com">// 网页进入电脑，人物走进前景</span>
+<span class="c-var">world</span>.<span class="c-fn">enter</span>(<span class="c-var">screen</span>);</code></pre>
+            </div>
+            <div class="feature-content feature-content--code">
+              <p class="feature-kicker">WEB CODING / 002</p>
+              <h2>一个会<br><em>缩小的世界。</em></h2>
+              <p class="feature-copy">GSAP ScrollTrigger 驱动的套娃叙事，完整代码与交互实验预留位。</p>
+              <button class="feature-button" type="button" data-work="code">查看作品 <span>↗</span></button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 章节文字也在网页内部，随着网页一起缩放 -->
+        
+      </div>
+
+        <div class="camera-person" id="girlLayer">
+          <img src="assets/room-scene.png" alt="">
+          <button id="girlButton" class="person-hit" type="button" aria-label="查看雷倩雯的个人介绍"></button>
+        </div>
+      </div>
+
+      <!-- 只保留底部进度和滚动提示 -->
+      <div class="stage-ui">
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="scroll-hint" id="scrollHint">向下滚动，继续探索 ↓</div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="detail" id="detail">
+    <button class="dialog-close" type="button" data-close aria-label="关闭">×</button>
+    <div class="detail-body" id="detailContent"></div>
+  </dialog>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="works.css">
+  <script src="vendor/page-flip.browser.js"></script><script src="book-reader.js"></script><script src="works.js"></script>
+  <script src="credits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
