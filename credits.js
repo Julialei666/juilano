@@ -63,6 +63,7 @@
   function positionCaptions(){
     const center=scroll.getBoundingClientRect().top+scroll.clientHeight*.5;
     const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobile=matchMedia('(max-width:700px)').matches;
     const rect=ending.getBoundingClientRect();
     const progress=Math.max(0,Math.min(1,(scroll.getBoundingClientRect().bottom-rect.top)/(scroll.clientHeight*.6)));
     dialog.style.setProperty("--ending-progress",progress);
@@ -70,9 +71,9 @@
     for(const beat of beats){
       const rect=beat.getBoundingClientRect();
       const distance=(rect.top+rect.height/2-center)/Math.max(1,scroll.clientHeight);
-      const opacity=reduced ? 1 : Math.max(0,Math.min(1,(.66-Math.abs(distance))/.28));
+      const opacity=reduced||mobile ? 1 : Math.max(0,Math.min(1,(.66-Math.abs(distance))/.28));
       beat.style.setProperty("--ink-opacity",opacity);
-      beat.style.setProperty("--ink-rise",reduced?"0px":Math.max(-12,Math.min(12,distance*20))+"px");
+      beat.style.setProperty("--ink-rise",reduced||mobile?"0px":Math.max(-12,Math.min(12,distance*20))+"px");
     }
   }
   scroll.addEventListener("scroll",positionCaptions,{passive:true});
@@ -86,7 +87,8 @@
     lastTime=time;
     // Add the automatic advance to the live native scroll offset, including
     // any distance the wheel or trackpad has just contributed.
-    fraction+=Math.max(0,delta)*Math.max(22,scroll.clientHeight*.043);
+    const speed=matchMedia('(max-width:700px)').matches?Math.max(10,scroll.clientHeight*.032):Math.max(22,scroll.clientHeight*.043);
+    fraction+=Math.max(0,delta)*speed;
     const advance=Math.floor(fraction);
     fraction-=advance;
     if(advance) scroll.scrollTop+=advance;    frameId=requestAnimationFrame(tick);
@@ -109,5 +111,5 @@
     if(!reduced.matches)play();
     else toggle.textContent="播放";
   },{threshold:[0,.55,1]}).observe(dialog);
-  window.openCredits=()=>dialog.scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
+  window.openCredits=()=>dialog.scrollIntoView({behavior:reduced.matches||matchMedia('(max-width:700px)').matches?"instant":"smooth",block:"start"});
 })();

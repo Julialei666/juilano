@@ -25,7 +25,10 @@
     href:root+name+'.png', width:manifest.width, height:manifest.height,
     class:'world-art-piece', 'aria-hidden':'true', 'pointer-events':'none'
   });
-  svg.append(image('base'));
+  const originalBase=image('base');originalBase.classList.add('world-art-original-base');svg.append(originalBase);
+  const miniature=element('g',{class:'world-miniature'});
+  const mobileBase=image('mobile-base');mobileBase.classList.add('world-art-mobile-base');miniature.append(mobileBase);
+  svg.append(miniature);
   const pending=[];
   for(const id of ['swing','ferris','teacup','horse']){
     const layer=manifest.layers.find(layer=>layer.id===id);
@@ -38,15 +41,19 @@
     if(project){
       const title=element('title');title.textContent=project.label;group.append(title);
       group.append(element('path',{d:layer.outline,fill:'transparent','fill-rule':'evenodd',class:'world-art-hit'}));
+      const [x,y]={ferris:[540,260],swing:[1055,305],teacup:[560,490]}[id];
+      const hint=element('g',{class:'world-art-hint','aria-hidden':'true'});
+      hint.append(element('circle',{cx:x,cy:y,r:22,class:'tap-ring'}),element('circle',{cx:x,cy:y,r:4,class:'tap-dot'}));
+      group.append(hint);
       const open = () => window.nestedWorld?.openDetail(project.work);
       group.addEventListener('click',open);
       group.addEventListener('keydown',event=>{
         if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}
       });
     }
-    svg.append(group);
+    miniature.append(group);
   }
-  for(const name of ['base',...manifest.layers.map(layer=>layer.id)]){
+  for(const name of ['base','mobile-base',...manifest.layers.map(layer=>layer.id)]){
     pending.push(new Promise((resolve,reject)=>{
       const im=new Image();im.onload=resolve;im.onerror=reject;im.src=root+name+'.png';
     }));
@@ -57,8 +64,10 @@
       const scale=Math.max(panel.clientWidth/manifest.width,panel.clientHeight/manifest.height);
       const width=panel.clientWidth/scale,height=panel.clientHeight/scale;
       svg.setAttribute('viewBox',`${(manifest.width-width)*.5} ${(manifest.height-height)*.52} ${width} ${height}`);
+      miniature.setAttribute('transform',matchMedia('(max-width:700px)').matches?'translate(835.5 489.32) scale(.84) translate(-835.5 -489.32)':'');
     };
-    new ResizeObserver(register).observe(panel);register();
+    new ResizeObserver(register).observe(panel);
+    matchMedia('(max-width:700px)').addEventListener('change',register);register();
     panel.classList.add('layers-ready');
     panel.querySelectorAll(':scope > .ride').forEach(button=>{
       button.hidden=true;button.tabIndex=-1;

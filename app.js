@@ -72,6 +72,7 @@ const DETAIL = {
   function renderCamera(progress) {
     const w = stage.clientWidth, h = stage.clientHeight;
     const mobile = w <= 700;
+    stage.classList.toggle('mobile-screen-contained',mobile&&progress>.08);
     const far = mobile ? Math.min(w/1670,h/942)*1.04 : Math.max(w/1670,h/942);
     const near = mobile ? w/574*1.08 : Math.max(w/574,h/372)*1.14;
     const scale = near * Math.pow(far/near,progress);

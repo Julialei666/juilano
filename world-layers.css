@@ -1,6 +1,7 @@
 /* Registered layers use the same cover crop (50% 52%) as the source painting. */
 .world-art-layers{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
 .world-art-piece{pointer-events:none}
+.world-art-mobile-base,.world-art-hint{display:none}
 .world-art-link{outline:none;cursor:pointer;pointer-events:none}
 .world-art-hit{pointer-events:fill;stroke:none}
 .world-art-link .world-art-piece{filter:none;transition:filter 180ms ease}
@@ -10,3 +11,14 @@
 .layers-ready>.world-wash{z-index:2;pointer-events:none}
 .layers-ready>.ride[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.world-art-link .world-art-piece{transition:none}}
+@media(max-width:700px){
+ .world-art-original-base{display:none}
+ .world-art-mobile-base{display:block}
+ .layers-ready>.world-image{visibility:hidden}
+ .world-art-hint{display:block;pointer-events:none;opacity:.75;animation:tap-breathe 2.5s ease-in-out infinite}
+ .tap-ring{fill:#ffffff1f;stroke:#ffffffb3;stroke-width:3}
+ .world-art-hint .tap-ring{pointer-events:all}
+ .tap-dot{fill:#ffffffbf}
+}
+@keyframes tap-breathe{0%,100%{opacity:.45}50%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.world-art-hint{animation:none;opacity:.7}}
