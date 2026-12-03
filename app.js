@@ -71,12 +71,15 @@ const DETAIL = {
   // the close-up, then brings her naturally into view as the camera retreats.
   function renderCamera(progress) {
     const w = stage.clientWidth, h = stage.clientHeight;
-    const far = Math.max(w/1670,h/942);
-    const near = Math.max(w/574,h/372)*1.14;
+    const mobile = w <= 700;
+    const far = mobile ? Math.min(w/1670,h/942)*1.04 : Math.max(w/1670,h/942);
+    const near = mobile ? w/574*1.08 : Math.max(w/574,h/372)*1.14;
     const scale = near * Math.pow(far/near,progress);
     const focusX = 967+(835-967)*progress;
     const focusY = 359+(471-359)*progress;
-    camera.style.transform = 'translate('+(w/2-focusX*scale)+'px,'+(h/2-focusY*scale)+'px) scale('+scale+')';
+    camera.style.transform = 'translate('+(w/2-focusX*scale)+'px,'+(h*(mobile ? .47 : .5)-focusY*scale)+'px) scale('+scale+')';
+    if(mobile)camera.querySelector('.desk-plate').style.opacity=clamp(progress/.12,0,1);
+    else camera.querySelector('.desk-plate').style.opacity='';
     if(returningToPage){
       const blend=clamp(progress<=.24 ? (progress-.03)/.21 : (.44-progress)/.20,0,1);
       const left=focusX-w/(2*scale),top=focusY-h/(2*scale);

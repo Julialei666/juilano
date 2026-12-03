@@ -127,23 +127,41 @@
 
 window.openDouding=function(host){
  const screens=[["routes","选择旅程"],["seat","选择座位"],["home","首页"],["focus","专注中"],["tickets","旅程票根"],["pause","暂停旅程"],["community","一起专注"],["profile","专注记录"]];
- host.innerHTML='<article class="douding-case"><div class="phone-lineup"></div><nav class="douding-select" aria-label="查看产品界面"></nav><section class="douding-context"><h3>从开始，到抵达</h3><p>选择旅程与座位，进入地图上的专注过程。暂停后保留进度，完成后收集票根与城市纪念。</p></section></article>';
+ host.innerHTML='<article class="douding-case"><div class="phone-lineup" tabindex="0" role="group" aria-label="豆叮 App 界面，左右滑动或使用方向键切换"></div><nav class="douding-select" aria-label="查看产品界面"></nav><section class="douding-context"><h3>从开始，到抵达</h3><p>选择旅程与座位，进入地图上的专注过程。暂停后保留进度，完成后收集票根与城市纪念。</p></section><nav class="phone-controls" aria-label="手机展示切换"><button type="button" class="phone-prev" aria-label="上一个界面">←</button><output aria-live="polite"></output><button type="button" class="phone-next" aria-label="下一个界面">→</button></nav></article>';
  const lineup=host.querySelector(".phone-lineup");
  const top=host.querySelector(".douding-context");host.querySelector(".douding-case").prepend(top);top.after(host.querySelector(".douding-select"));
  const nav=host.querySelector(".douding-select");
- let selected=2;
- function render(){
-  lineup.replaceChildren();
+ let selected=2,renderVersion=0;
+ lineup.innerHTML='<p class="phone-loading" role="status">正在加载界面…</p>';
+ async function render(){
+  const version=++renderVersion,fragment=document.createDocumentFragment();
   [-2,-1,0,1,2].forEach(offset=>{
    const index=(selected+offset+screens.length)%screens.length;
    const [file,label]=screens[index];
    const figure=document.createElement("figure");
    figure.className="device device-"+Math.abs(offset);
-   figure.innerHTML='<a href="assets/douding/'+file+'.png" target="_blank" rel="noopener" aria-label="放大'+label+'"><img src="assets/douding/'+file+'.png" alt="'+label+'" decoding="async"></a><figcaption>'+label+'</figcaption>';
-   lineup.append(figure);
+   figure.dataset.offset=offset;
+   figure.innerHTML='<button type="button" class="device-preview" aria-label="'+label+'"'+(offset===0?' aria-current="true"':' tabindex="-1"')+'><span class="phone-shell"><span class="phone-display"><img class="phone-screen" src="assets/douding/'+file+'.webp" alt="'+label+'" decoding="async" draggable="false"></span><img class="phone-hardware" src="assets/douding/iphone15-frame.png" alt="" draggable="false"></span></button><figcaption>'+label+'</figcaption>';
+   figure.querySelector('button').onclick=()=>{if(offset!==0){selected=index;render();}};
+   fragment.append(figure);
   });
+  await Promise.all(Array.from(fragment.querySelectorAll('img')).map(image=>image.decode().catch(()=>{})));
+  if(version!==renderVersion||!lineup.isConnected)return;
+  lineup.replaceChildren(fragment);
   nav.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+  host.querySelector('.phone-controls output').textContent=(selected+1)+' / '+screens.length+' · '+screens[selected][1];
  }
  screens.forEach(([file,label],i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{selected=i;render()};nav.append(b)});
+ const step=direction=>{selected=(selected+direction+screens.length)%screens.length;render();};
+ host.querySelector('.phone-prev').onclick=()=>step(-1);
+ host.querySelector('.phone-next').onclick=()=>step(1);
+ lineup.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}});
+ let start=null;
+ lineup.addEventListener('pointerdown',e=>{if(e.isPrimary)start={x:e.clientX,y:e.clientY};},{passive:true});
+ lineup.addEventListener('pointerup',e=>{
+   if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();step(dx<0?1:-1);}
+ });
+ lineup.addEventListener('pointercancel',()=>start=null,{passive:true});
  render();
 };
