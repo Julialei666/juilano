@@ -22,10 +22,13 @@
     preserveAspectRatio:'none', 'aria-label':'粉彩八音盒作品入口'
   });
   const image = name => element('image',{
-    href:root+name+'.png', width:manifest.width, height:manifest.height,
+    href:root+name+(name==='mobile-base'?'.webp':'.png'), width:manifest.width, height:manifest.height,
     class:'world-art-piece', 'aria-hidden':'true', 'pointer-events':'none'
   });
-  const originalBase=image('base');originalBase.classList.add('world-art-original-base');svg.append(originalBase);
+  const mobileQuery=matchMedia('(max-width:700px)');
+  const originalBase=image('base');originalBase.classList.add('world-art-original-base');
+  if(mobileQuery.matches)originalBase.removeAttribute('href');
+  svg.append(originalBase);
   const miniature=element('g',{class:'world-miniature'});
   const mobileBase=image('mobile-base');mobileBase.classList.add('world-art-mobile-base');miniature.append(mobileBase);
   svg.append(miniature);
@@ -53,9 +56,9 @@
     }
     miniature.append(group);
   }
-  for(const name of ['base','mobile-base',...manifest.layers.map(layer=>layer.id)]){
+  for(const name of [...(mobileQuery.matches?[]:['base']),'mobile-base',...manifest.layers.map(layer=>layer.id)]){
     pending.push(new Promise((resolve,reject)=>{
-      const im=new Image();im.onload=resolve;im.onerror=reject;im.src=root+name+'.png';
+      const im=new Image();im.onload=resolve;im.onerror=reject;im.src=root+name+(name==='mobile-base'?'.webp':'.png');
     }));
   }
   Promise.all(pending).then(()=>{
@@ -65,6 +68,7 @@
       const width=panel.clientWidth/scale,height=panel.clientHeight/scale;
       svg.setAttribute('viewBox',`${(manifest.width-width)*.5} ${(manifest.height-height)*.52} ${width} ${height}`);
       miniature.setAttribute('transform',matchMedia('(max-width:700px)').matches?'translate(835.5 489.32) scale(.84) translate(-835.5 -489.32)':'');
+      if(!mobileQuery.matches&&!originalBase.hasAttribute('href'))originalBase.setAttribute('href',root+'base.png');
     };
     new ResizeObserver(register).observe(panel);
     matchMedia('(max-width:700px)').addEventListener('change',register);register();

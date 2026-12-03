@@ -9,7 +9,7 @@
 #detail{width:min(960px,94vw);max-width:94vw;max-height:90vh;overflow:auto}
 .work-board{margin:0}.work-board img{display:block;width:100%;height:min(51vh,500px);object-fit:contain}.work-nav{margin:12px auto}.work-nav input{width:min(35%,250px)}.portrait-front{float:right;width:100px;height:155px;background:url(assets/girl-sheet.png) 10% top/600% auto}
 .turn-sequence{position:absolute;left:2%;bottom:0;width:48%;height:96%;object-fit:contain;object-position:bottom;pointer-events:none}.orbit-choice{position:absolute;z-index:15;bottom:7%;left:20%;border-radius:20px;padding:10px 20px}
-.credits-dialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100vh;max-width:none;max-height:none;color:white;background:#27263c url(assets/credits-room.png) center/cover}
+.credits-dialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100vh;max-width:none;max-height:none;color:white;background:#27263c url(assets/credits-room.webp) center/cover}
 .credits-scroll{height:100%;overflow:auto;overscroll-behavior:contain}.credits-track{height:700vh}.credits-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(90deg,transparent 28%,#17182fa6 59%,#17182fde)}
 .credits-stage canvas,.credits-portrait{position:absolute;left:4%;bottom:0;width:45%;height:93%;object-fit:contain;object-position:bottom}
 .credits-roll{position:absolute;top:37%;left:55%;width:39%;pointer-events:none}.credits-roll section{position:absolute;width:100%}.credits-roll h2{font:normal clamp(28px,3vw,58px)/1.24 Georgia,serif;margin:15px 0}.credits-roll small{color:#eadbc4}.credits-roll a{pointer-events:auto;color:white}.credits-exit{position:absolute;z-index:4;left:2%;top:3%;border:0;border-radius:20px;padding:10px 16px}
@@ -52,7 +52,7 @@
   position:relative; isolation:isolate; overflow:hidden;
   height:100vh; height:100dvh; color:#fff4ec;
   --figure-height:min(87vh,73vw); --foot-gap:2.4vh;
-  background:#30283d url(assets/credits-room.png) center bottom / cover no-repeat;
+  background:#30283d url(assets/credits-room.webp) center bottom / cover no-repeat;
 }
 .resume-scene::before {
   content:""; position:absolute; inset:0; pointer-events:none;

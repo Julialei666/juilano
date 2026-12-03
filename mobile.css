@@ -20,7 +20,7 @@ button,input,select,textarea{font-size:16px}
  .pin-stage{height:100svh;min-height:0;background:#91aef1;transition:background-color .4s ease}
  body.is-dark .pin-stage{background:#30283d}
  .pin-stage::before{content:'';position:absolute;inset:0;background:#91aef1 url(assets/musicbox-layers/mobile-starfield.webp) center top/100% auto repeat-y;pointer-events:none}
- body.is-dark .pin-stage::before{background-image:url(assets/credits-room.png);background-size:cover;background-repeat:no-repeat;filter:blur(36px);opacity:.2}
+ body.is-dark .pin-stage::before{background-image:url(assets/credits-room.webp);background-size:cover;background-repeat:no-repeat;filter:blur(36px);opacity:.2}
  .camera-world .browser{background:transparent}
  .mobile-screen-contained .camera-world .browser{background:#92aef0 url(assets/musicbox-layers/mobile-starfield.webp) center/cover}
  .layers-ready.world-panel{background:transparent}
