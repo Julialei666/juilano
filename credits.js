@@ -15,7 +15,7 @@
   const dialog=document.createElement("section");
   dialog.className="resume-scene";
   dialog.setAttribute("aria-label","雷倩雯的个人简历");
-  dialog.innerHTML='<video class="orbit-video" src="assets/girl-standing-loop.webm" muted loop playsinline preload="metadata" aria-label="雷倩雯手持电脑原地转身"></video><div class="resume-scroll" tabindex="0" aria-label="个人简历字幕"></div><div class="resume-actions"><button type="button" class="back">← 回到作品</button><button type="button" class="toggle">暂停</button><a href="assets/lei-qianwen-resume.pdf" download>下载简历 PDF ↓</a></div>';
+  dialog.innerHTML='<video class="orbit-video" src="assets/girl-standing-loop.webm" muted loop playsinline preload="metadata" aria-label="雷倩雯手持电脑原地转身"></video><div class="resume-scroll" tabindex="0" aria-label="个人简历字幕"></div><div class="resume-actions"><button type="button" class="back">← 回到作品</button><button type="button" class="toggle">暂停</button><button type="button" data-document="resume">简历</button></div>';
   document.querySelector("#story").after(dialog);
   const video=dialog.querySelector("video"), scroll=dialog.querySelector(".resume-scroll"), toggle=dialog.querySelector(".toggle");
   function softwareSkills(){
@@ -50,7 +50,7 @@
   const ending=document.createElement("section");
   ending.className="resume-ending";
   ending.setAttribute("aria-label","感谢观看与联系方式");
-  ending.innerHTML='<div class="ending-copy"><h2>感谢观看</h2><address><a href="mailto:julia_lei@yeah.net">邮箱 · julia_lei@yeah.net</a><a href="tel:13718359444">电话 · 137 1835 9444</a></address><nav aria-label="结束后的操作"><button type="button" class="replay">重新观看</button><a href="assets/lei-qianwen-resume.pdf" download>下载简历 ↓</a></nav></div>';
+  ending.innerHTML='<div class="ending-copy"><h2>感谢观看</h2><address><a href="mailto:julia_lei@yeah.net">邮箱 · julia_lei@yeah.net</a><a href="tel:13718359444">电话 · 137 1835 9444</a></address><nav aria-label="结束后的操作"><button type="button" class="replay">重新观看</button><button type="button" data-document="resume">简历</button><button type="button" data-document="portfolio">作品集</button></nav></div>';
   scroll.append(ending);
   ending.querySelector(".replay").onclick=()=>{
     video.pause();

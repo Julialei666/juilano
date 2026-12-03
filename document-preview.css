@@ -1,0 +1,24 @@
+.document-preview{position:fixed;inset:0;width:min(1160px,96vw);height:94dvh;max-width:96vw;max-height:94dvh;margin:auto;padding:0;border:1px solid #9b8ba15c;border-radius:12px;background:#30283e;color:#f8eee7;overflow:hidden;box-shadow:0 22px 80px #140d1f66;touch-action:manipulation}
+.document-preview::backdrop{background:#110c1cbb;backdrop-filter:blur(8px)}
+.document-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.document-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 18px;background:#433c56;border-bottom:1px solid #b2a4b62c}
+.document-toolbar>div{display:flex;align-items:baseline;gap:14px}
+.document-toolbar h2{font:400 20px/1.4 var(--sans);margin:0;color:inherit}
+.document-toolbar output{font:400 12px/1.5 var(--sans);color:#d5c9d3;white-space:nowrap}
+.document-toolbar nav{display:flex;gap:10px;align-items:center}
+.document-toolbar a,.document-toolbar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid #c8b3c567;border-radius:6px;background:#51445d;color:#fff0e8;text-decoration:none;font:400 14px/1.4 var(--sans);padding:8px 14px;touch-action:manipulation}
+.document-toolbar button{font-size:25px;padding:0}
+.document-toolbar a:hover,.document-toolbar button:hover{background:#63526c}
+.document-pages{min-height:0;overflow:auto;padding:22px 20px;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.document-page{width:100%;max-width:1000px;margin:0 auto 22px}
+[data-document=resume] .document-page{max-width:800px}
+.document-page img{display:block;width:100%;height:auto;background:#eee9e4;box-shadow:0 4px 20px #110c1c33}
+.document-page figcaption{font:400 11px/1.5 var(--sans);color:#cdbfcf;text-align:center;margin-top:9px}
+@media(max-width:700px){
+ .document-preview{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .document-toolbar{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:8px}
+ .document-toolbar>div{gap:7px}.document-toolbar h2{font-size:17px}.document-toolbar output{font-size:11px}
+ .document-toolbar nav{gap:7px}.document-toolbar a{padding:8px 11px;font-size:13px}
+ .document-pages{padding:14px 8px calc(14px + env(safe-area-inset-bottom))}
+ .document-page{margin-bottom:16px}
+}
