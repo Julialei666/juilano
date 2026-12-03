@@ -18,6 +18,10 @@
   dialog.innerHTML='<video class="orbit-video" src="assets/girl-standing-loop.webm" muted loop playsinline preload="metadata" aria-label="雷倩雯手持电脑原地转身"></video><div class="resume-scroll" tabindex="0" aria-label="个人简历字幕"></div><div class="resume-actions"><button type="button" class="back">← 回到作品</button><button type="button" class="toggle">暂停</button><button type="button" data-document="resume">简历</button></div>';
   document.querySelector("#story").after(dialog);
   const video=dialog.querySelector("video"), scroll=dialog.querySelector(".resume-scroll"), toggle=dialog.querySelector(".toggle");
+  window.prepareMobilePortrait?.(video);
+  // Called directly by the entering touch gesture, before Safari loses its
+  // user activation. IntersectionObserver remains the desktop fallback.
+  window.startPortrait=()=>play();
   function softwareSkills(){
     const tools=[["Ps","Photoshop"],["Ai","Illustrator"],["Pr","Premiere Pro"],["Ae","After Effects"],["GPT","ChatGPT"],["TD","TouchDesigner"],["DS","DeepSeek"]];
     const group=document.createElement("div");
@@ -68,6 +72,7 @@
     const progress=Math.max(0,Math.min(1,(scroll.getBoundingClientRect().bottom-rect.top)/(scroll.clientHeight*.6)));
     dialog.style.setProperty("--ending-progress",progress);
     ending.style.setProperty("--thanks-opacity",Math.max(0,(progress-.65)/.35));
+    dialog.classList.toggle('is-ending',mobile && progress>=.98);
     for(const beat of beats){
       const rect=beat.getBoundingClientRect();
       const distance=(rect.top+rect.height/2-center)/Math.max(1,scroll.clientHeight);
@@ -106,7 +111,7 @@
     const visible=entry.intersectionRatio>=.55;
     if(visible===inView)return;
     inView=visible;
-    if(!visible){video.pause();return;}
+    if(!visible){if(!document.body.classList.contains('is-mobile-profile'))video.pause();return;}
     positionCaptions();
     if(!reduced.matches)play();
     else toggle.textContent="播放";

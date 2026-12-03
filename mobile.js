@@ -36,6 +36,7 @@
   if(!mobile.matches||document.body.classList.contains('is-mobile-profile')||modalOpen())return;
   profile.querySelector('.resume-scroll').scrollTop=0;
   document.body.classList.add('is-mobile-profile');
+  window.startPortrait?.();
  };
  const exitProfile=()=>document.body.classList.remove('is-mobile-profile');
  window.openCredits=()=>mobile.matches?enterProfile():originalOpenCredits();

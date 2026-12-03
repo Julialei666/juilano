@@ -43,6 +43,9 @@ const DETAIL = {
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  // Mobile browser chrome changes height during a swipe; it must not rebuild
+  // the pinned camera on every address-bar animation.
+  ScrollTrigger.config({ignoreMobileResize:true});
 
   /* ------------------------------------------------------------------------
      固定设计坐标 → 视口变换
@@ -217,7 +220,7 @@ const DETAIL = {
     onUpdate: () => renderCamera(lens.progress),
     scrollTrigger: {
       trigger: "#story", start: "top top", end: "bottom bottom",
-      pin: ".pin-stage", scrub: 0.35, anticipatePin: 1,
+      pin: matchMedia('(max-width:700px)').matches ? false : ".pin-stage", scrub: 0.35, anticipatePin: 1,
       onRefresh: () => { fitDisplay(); renderCamera(lens.progress); }
     }
   });
