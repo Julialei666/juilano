@@ -72,7 +72,7 @@
   };
   info.onclick=showIntro;
   selectFilm(0);
-  new MutationObserver(()=>{if(film.hidden)player.pause();else paintPerimeter()}).observe(film,{attributes:true,attributeFilter:["hidden"]});  document.querySelector('[data-panel="code"]').innerHTML='<article class="code-work"><img src="assets/chujian-room.png" alt="初见育儿平台房间场景"><div><h2>初见</h2><p>育儿平台 · 交互网页设计</p><a href="http://127.0.0.1:5173/" target="_blank" rel="noopener">进入初见育儿平台 ↗</a></div></article>';
+  new MutationObserver(()=>{if(film.hidden)player.pause();else paintPerimeter()}).observe(film,{attributes:true,attributeFilter:["hidden"]});  document.querySelector('[data-panel="code"]').innerHTML='<article class="code-work"><img src="assets/chujian-room.png" alt="初见育儿平台房间场景"><div><h2>初见</h2><p>育儿平台 · 交互网页设计</p><a href="https://chujian-babycare.pages.dev/" target="_blank" rel="noopener">进入初见育儿平台 ↗</a></div></article>';
   const shortcut=document.createElement("button");
   shortcut.className="works-shortcut";
   shortcut.dataset.work="index";
