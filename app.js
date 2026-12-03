@@ -236,7 +236,7 @@ const DETAIL = {
       ScrollTrigger.update();
       returningToPage = true;
       timeline.scrollTrigger.getTween()?.progress(1);
-      browser.querySelector(".ride--ferris").focus({preventScroll:true});
+      browser.querySelector(".world-art-link--ferris, .ride--ferris").focus({preventScroll:true});
     },
     openDetail,
   };

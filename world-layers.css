@@ -1,0 +1,12 @@
+/* Registered layers use the same cover crop (50% 52%) as the source painting. */
+.world-art-layers{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.world-art-piece{pointer-events:none}
+.world-art-link{outline:none;cursor:pointer;pointer-events:none}
+.world-art-hit{pointer-events:fill;stroke:none}
+.world-art-link .world-art-piece{filter:none;transition:filter 180ms ease}
+.world-art-link:hover .world-art-piece,
+.world-art-link:focus-visible .world-art-piece{filter:drop-shadow(0 0 1.2px #fff5db) drop-shadow(0 0 3px #ffe8c18c)}
+.layers-ready>.world-image{z-index:0}
+.layers-ready>.world-wash{z-index:2;pointer-events:none}
+.layers-ready>.ride[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.world-art-link .world-art-piece{transition:none}}
