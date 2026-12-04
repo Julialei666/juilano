@@ -35,7 +35,7 @@ window.openLanternBook = function(host, images) {
         else if(Math.abs(n-index)>5)img.removeAttribute('src');
       });
     }
-    const book=new St.PageFlip(panel,{width:450,height:683,size:"stretch",minWidth:mobile?Math.ceil(panel.clientWidth*.6):140,minHeight:210,maxWidth:500,maxHeight:760,autoSize:false,usePortrait:mobile,showCover:true,flippingTime:650,maxShadowOpacity:.32,mobileScrollSupport:true});    function update(index){
+    const book=new St.PageFlip(panel,{width:450,height:683,size:"stretch",minWidth:140,minHeight:210,maxWidth:500,maxHeight:760,autoSize:false,usePortrait:false,showCover:true,flippingTime:650,maxShadowOpacity:.32,mobileScrollSupport:true});    function update(index){
       loadNearby(index);
       seek.value=index;
       host.querySelector("output").textContent=index===0?"封面":index===pages.length-1?"封底":"内页 "+(1+Math.floor((index-1)/2))+" / "+(images.length-2);
