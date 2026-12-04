@@ -38,22 +38,11 @@
   document.body.classList.add('is-mobile-profile');
   window.startPortrait?.();
  };
- const exitProfile=()=>document.body.classList.remove('is-mobile-profile');
+ const exitProfile=()=>{document.body.classList.remove('is-mobile-profile');profile.querySelector('video').pause();};
  window.openCredits=()=>mobile.matches?enterProfile():originalOpenCredits();
  profile.addEventListener('click',event=>{
   if(event.target.closest('.back,.replay'))exitProfile();
  },{capture:true});
- let portraitSwipe=null;
- profile.addEventListener('touchstart',event=>{
-  portraitSwipe=mobile.matches&&event.touches.length===1&&!event.target.closest('.resume-scroll,.resume-actions')?event.touches[0].clientY:null;
- },{passive:true});
- profile.addEventListener('touchmove',event=>{
-  if(portraitSwipe===null||event.touches.length!==1)return;
-  if(event.cancelable)event.preventDefault();
-  const y=event.touches[0].clientY;
-  profile.querySelector('.resume-scroll').scrollTop+=portraitSwipe-y;portraitSwipe=y;
- },{passive:false});
- profile.addEventListener('touchend',()=>portraitSwipe=null,{passive:true});
  let startY=null;
  stage.addEventListener('touchstart',event=>{startY=event.touches.length===1?event.touches[0].clientY:null;},{passive:true});
  stage.addEventListener('touchmove',event=>{

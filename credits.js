@@ -73,7 +73,7 @@
     dialog.style.setProperty("--ending-progress",progress);
     ending.style.setProperty("--thanks-opacity",Math.max(0,(progress-.65)/.35));
     dialog.classList.toggle('is-ending',mobile && progress>=.98);
-    for(const beat of beats){
+    for(const beat of mobile?[]:beats){
       const rect=beat.getBoundingClientRect();
       const distance=(rect.top+rect.height/2-center)/Math.max(1,scroll.clientHeight);
       const opacity=reduced||mobile ? 1 : Math.max(0,Math.min(1,(.66-Math.abs(distance))/.28));
@@ -83,20 +83,33 @@
   }
   scroll.addEventListener("scroll",positionCaptions,{passive:true});
   new ResizeObserver(positionCaptions).observe(scroll);
-  let frameId=0, lastTime=0, fraction=0;
+  let frameId=0, lastTime=0, fraction=0, readingUntil=0, touchingCaptions=false, userScrolling=false;
+  // Let native finger scrolling and its momentum finish before the gentle
+  // automatic roll resumes. The portrait keeps playing throughout.
+  const readingGesture=()=>{userScrolling=true;readingUntil=performance.now()+1400;};
+  scroll.addEventListener('scroll',()=>{if(userScrolling)readingUntil=performance.now()+1400;},{passive:true});
+  scroll.addEventListener('touchstart',()=>{touchingCaptions=true;readingGesture();},{passive:true});
+  scroll.addEventListener('touchmove',readingGesture,{passive:true});
+  for(const type of ['touchend','touchcancel'])scroll.addEventListener(type,()=>{touchingCaptions=false;readingGesture();},{passive:true});
+  scroll.addEventListener('wheel',readingGesture,{passive:true});
   function tick(){
     const time=video.currentTime;
     // Use decoded media time so buffering and pause also hold the captions.
     let delta=time-lastTime;
     if(delta<0 && Number.isFinite(video.duration))delta+=video.duration;
     lastTime=time;
+    if(matchMedia('(max-width:700px)').matches&&(touchingCaptions||performance.now()<readingUntil)){
+      fraction=0;frameId=requestAnimationFrame(tick);return;
+    }
+    userScrolling=false;
     // Add the automatic advance to the live native scroll offset, including
     // any distance the wheel or trackpad has just contributed.
     const speed=matchMedia('(max-width:700px)').matches?Math.max(10,scroll.clientHeight*.032):Math.max(22,scroll.clientHeight*.043);
     fraction+=Math.max(0,delta)*speed;
     const advance=Math.floor(fraction);
     fraction-=advance;
-    if(advance) scroll.scrollTop+=advance;    frameId=requestAnimationFrame(tick);
+    if(advance) scroll.scrollTop+=advance;
+    frameId=requestAnimationFrame(tick);
   }
   async function play(){try{await video.play();}catch{toggle.textContent="播放";}}
   video.onplay=()=>{cancelAnimationFrame(frameId);lastTime=video.currentTime;fraction=0;toggle.textContent="暂停";frameId=requestAnimationFrame(tick);};

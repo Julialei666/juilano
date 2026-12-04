@@ -79,18 +79,19 @@ button,input,select,textarea{font-size:16px}
  .resume-scene{height:100dvh;--figure-height:min(148svh,300vw);--foot-gap:2.4svh}
  .resume-scene .orbit-video{top:7svh;bottom:auto;height:var(--figure-height);max-width:none}
  .resume-scene::after{display:none}
- .resume-scene .resume-scroll{inset:44svh 0 0;padding:22px 22px calc(20px + env(safe-area-inset-bottom));scroll-padding-top:20px;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;border-top:1px solid #bba8bd54;background:rgba(52,43,67,.94)}
- .resume-scene .resume-scroll::before{content:'';display:block;width:30px;height:3px;margin:-10px auto 18px;border-radius:3px;background:#b8aabd66}
- .resume-scroll .resume-beat,.resume-scroll .resume-beat.resume-paper{width:100%;max-width:none;min-height:0;padding:0;margin:0 0 18px}
- .resume-copy,.resume-paper .resume-copy{padding:0;background:none;border:0;text-shadow:none;opacity:1;transform:none}
+ .resume-scene .resume-scroll{inset:0;padding:14svh 12px 30svh;scroll-padding-top:14svh;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;border:0;border-radius:0;background:none;overflow-anchor:none;scroll-behavior:auto}
+ .resume-scene .resume-scroll::before{display:none}
+ .resume-scroll .resume-beat,.resume-scroll .resume-beat.resume-paper{width:48%;max-width:180px;min-height:0;padding:0;margin:0 0 18px}
+ .resume-scroll .resume-beat:nth-child(even){margin-left:auto}
+ .resume-copy,.resume-paper .resume-copy{padding:12px 10px;background:rgba(67,60,86,.75);border:0;text-shadow:none;opacity:1;transform:none;box-sizing:border-box}
  .resume-copy h2,.resume-beat:nth-child(odd) .resume-copy h2{font-size:19px;line-height:1.35;margin:8px 0 10px;letter-spacing:0}
  .resume-copy p{max-width:12em;font-size:13px;line-height:1.65;letter-spacing:0;margin:.5em 0}
- .resume-copy{width:max-content;max-width:100%;margin-inline:auto}
+ .resume-copy{width:100%;max-width:100%;margin:0}
  .resume-copy small{font-size:11px;letter-spacing:.05em;padding:2px 7px}
  .resume-actions{top:max(10px,env(safe-area-inset-top));left:12px;right:12px;gap:8px;justify-content:center}
  .resume-actions>*{min-height:44px;font-size:12px;padding:10px 12px;white-space:nowrap}
  .software-icon{width:40px;height:40px}
- .resume-scroll .resume-ending{min-height:46dvh;margin:16px -22px calc(-20px - env(safe-area-inset-bottom));width:calc(100% + 44px);padding:0}
+ .resume-scroll .resume-ending{min-height:100svh;margin:18px -12px -30svh;width:calc(100% + 24px);padding:0}
  .resume-ending .ending-copy{padding:30px 18px}.resume-ending h2{font-size:30px;margin-bottom:24px}.resume-ending nav{gap:8px;margin-top:23px}.resume-ending nav>*{min-height:44px;font-size:13px;padding:10px 15px}
  .resume-scene .packed-video{position:absolute;width:1px;height:1px;top:0;left:0;opacity:0;filter:none;transform:none;pointer-events:none}
  .resume-scene.is-ending .ending-copy{position:fixed;inset:0;z-index:8;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#30283e;opacity:1;transform:none;transition:none;padding:28px 20px max(28px,env(safe-area-inset-bottom))}
