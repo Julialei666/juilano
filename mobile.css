@@ -12,6 +12,9 @@ button,input,select,textarea{font-size:16px}
 .phone-controls output{font:400 13px/1.5 var(--sans);color:#6c6659;min-width:120px;text-align:center}
 .phone-loading{width:100%;text-align:center;padding:40px 0;color:#6c6659}
 .mobile-nav,.mobile-work-links{display:none}
+.book-hd-leaf{background:#f6f0df;overflow:hidden}
+.book-hd-leaf img{display:block;position:static;width:100%;height:100%;object-fit:contain;max-width:none}
+.book-hd-leaf img:not([src]){visibility:hidden}
 @media(max-width:700px){
  body.is-mobile-profile{overflow:hidden;overscroll-behavior:none}
  body.is-mobile-profile .resume-scene{position:fixed;inset:0;z-index:60;width:100%;height:100dvh}
